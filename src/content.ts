@@ -175,7 +175,7 @@ const en: Content = {
         lede: 'Email or phone.',
         // A row with href: '' is a ready slot that stays hidden until its link arrives.
         rows: [
-            { label: 'Email', value: 'magedsadeq1@icloud.com', href: 'mailto:magedsadeq1@icloud.com', kind: 'email' },
+            { label: 'Email', value: 'magedsadeq1411@gmail.com', href: 'mailto:magedsadeq1411@gmail.com', kind: 'email' },
             { label: 'Phone', value: '01029590323', href: 'tel:+201029590323', kind: 'phone' },
             { label: 'WhatsApp', value: 'Message on WhatsApp', href: 'https://wa.me/magedsadeq10?s=p', kind: 'link' },
             { label: 'Facebook', value: 'maged.sadeq.3', href: 'https://www.facebook.com/maged.sadeq.3', kind: 'link' },
@@ -315,7 +315,7 @@ const ar: Content = {
         heading: 'تواصل معي',
         lede: 'إيميل أو تليفون.',
         rows: [
-            { label: 'الإيميل', value: 'magedsadeq1@icloud.com', href: 'mailto:magedsadeq1@icloud.com', kind: 'email' },
+            { label: 'الإيميل', value: 'magedsadeq1411@gmail.com', href: 'mailto:magedsadeq1411@gmail.com', kind: 'email' },
             { label: 'التليفون', value: '01029590323', href: 'tel:+201029590323', kind: 'phone' },
             { label: 'واتساب', value: 'راسلني على واتساب', href: 'https://wa.me/magedsadeq10?s=p', kind: 'link' },
             { label: 'فيسبوك', value: 'maged.sadeq.3', href: 'https://www.facebook.com/maged.sadeq.3', kind: 'link' },
