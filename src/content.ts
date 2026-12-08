@@ -18,6 +18,8 @@ export type Job = {
     role: string;
     org: string;
     place: string;
+    /** Optional supporting line shown under the org, e.g. what the role covered. */
+    detail?: string;
 };
 
 export type Content = {
@@ -84,6 +86,7 @@ const en: Content = {
                 role: 'Shift manager pharmacist',
                 org: 'Dr. Waleed Eltarshoubi Pharmacies',
                 place: 'Damietta',
+                detail: 'Manages insurance company contracts and insured-patient service, from approval through to dispensing.',
             },
             {
                 period: 'Jun 2021 to Nov 2025',
@@ -224,6 +227,7 @@ const ar: Content = {
                 role: 'صيدلي مدير وردية',
                 org: 'صيدليات د. وليد الطرشوبي',
                 place: 'دمياط',
+                detail: 'إدارة التعاقدات مع شركات التأمين وخدمة المرضى المؤمن عليهم، من الموافقة لحد صرف الدواء.',
             },
             {
                 period: 'يونيو 2021 إلى نوفمبر 2025',
