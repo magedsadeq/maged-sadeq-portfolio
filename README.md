@@ -2,6 +2,8 @@
 
 A single-page personal site for Maged Sadeq, clinical pharmacist in Damietta, Egypt.
 
+Live at https://magedsadeq.github.io/maged-sadeq-portfolio/ (Arabic: add `?lang=ar`).
+
 English, with a button that switches the whole page to Arabic and mirrors it right to left. Adding `?lang=ar` to the address opens it directly in Arabic.
 
 ## Files
