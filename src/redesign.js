@@ -56,43 +56,6 @@ if (langBtn) {
 
 paintThemeLabel();
 
-document.querySelectorAll('.copy').forEach((btn) => {
-    const en = btn.querySelector('.en');
-    const ar = btn.querySelector('.ar');
-    let timer = null;
-
-    btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy') || '';
-        try {
-            await navigator.clipboard.writeText(text);
-        } catch (e) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-            } catch (err) {}
-            ta.remove();
-        }
-
-        if (timer) clearTimeout(timer);
-        if (en) en.textContent = 'Copied';
-        if (ar) ar.textContent = 'تم النسخ';
-        btn.classList.add('done');
-
-        timer = setTimeout(() => {
-            if (en) en.textContent = 'Copy';
-            if (ar) ar.textContent = 'نسخ';
-            btn.classList.remove('done');
-            timer = null;
-        }, 1600);
-    });
-});
-
 /* ---------- mobile menu ---------- */
 const menuBtn = document.getElementById('menuBtn');
 const menuPanel = document.getElementById('menuPanel');
@@ -130,57 +93,151 @@ if (menuBtn && menuPanel) {
 /* ---------- motion ---------- */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Splits a line into masked letters (Latin) or masked words (Arabic keeps its
+   joins, so it builds word by word). The line stays readable to a screen reader
+   through the sr copy. */
+function splitType(el, mode, base, step) {
+    if (!el) return;
+    const text = (el.textContent || '').trim();
+    if (!text) return;
+
+    el.textContent = '';
+
+    const sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = text;
+    el.appendChild(sr);
+
+    const parts = mode === 'letters' ? Array.from(text) : text.split(' ');
+
+    parts.forEach((part, index) => {
+        const mask = document.createElement('span');
+        mask.className = mode === 'letters' ? 'lm' : 'wm';
+        mask.setAttribute('aria-hidden', 'true');
+
+        const inner = document.createElement('span');
+        inner.className = mode === 'letters' ? 'lt' : 'wd';
+        inner.style.setProperty('--i', String(index));
+        inner.style.setProperty('--b', base + 'ms');
+        inner.style.setProperty('--s', step + 'ms');
+        inner.textContent = part === ' ' ? '\u00A0' : part;
+
+        mask.appendChild(inner);
+        el.appendChild(mask);
+
+        if (mode === 'words' && index < parts.length - 1) {
+            el.appendChild(document.createTextNode(' '));
+        }
+    });
+}
+
+if (!reduceMotion) {
+    document.querySelectorAll('.name .en').forEach((el) => splitType(el, 'letters', 120, 55));
+    document.querySelectorAll('.name .ar').forEach((el) => splitType(el, 'words', 120, 90));
+    document.querySelectorAll('.close-name .en').forEach((el) => splitType(el, 'letters', 0, 62));
+    document.querySelectorAll('.close-name .ar').forEach((el) => splitType(el, 'words', 0, 90));
+}
+
+/* the hero runs on its own clock: portrait at 300ms, the name, then the lines */
+const heroCopy = document.querySelector('.hero-copy');
+const heroFigure = document.querySelector('.hero-figure');
+
+if (!reduceMotion && heroCopy) {
+    const HERO_DELAYS = [60, 0, 1060, 1140, 1500, 1700];
+
+    Array.from(heroCopy.children).forEach((el, index) => {
+        el.classList.add('armed');
+        el.style.setProperty('--d', (HERO_DELAYS[index] === undefined ? 60 : HERO_DELAYS[index]) + 'ms');
+    });
+
+    if (heroFigure) {
+        heroFigure.classList.add('armed');
+        heroFigure.style.setProperty('--d', '300ms');
+    }
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            Array.from(heroCopy.children).forEach((el) => el.classList.add('in'));
+            if (heroFigure) heroFigure.classList.add('in');
+        });
+    });
+}
+
+/* blocks below the fold */
+const revealTargets = [];
+
 if (!reduceMotion && 'IntersectionObserver' in window) {
     const groups = [
         { selector: '.section .h2' },
         { selector: '.prose p' },
         { selector: '.chips' },
-        { selector: '.job', stagger: true },
-        { selector: '.card', stagger: true },
-        { selector: '.cert', stagger: true },
-        { selector: '.rows .row', stagger: true },
+        { selector: '.card', stagger: 90 },
+        { selector: '.cert', stagger: 90 },
+        { selector: '.rows .row', stagger: 70 },
         { selector: '.contact-cta' },
-        { selector: '.foot-in' },
+        { selector: '.close-role', delay: 220 },
+        { selector: '.close-place', delay: 320 },
     ];
 
-    const targets = [];
-
-    groups.forEach(({ selector, stagger }) => {
+    groups.forEach(({ selector, stagger = 0, delay = 0 }) => {
         document.querySelectorAll(selector).forEach((el) => {
             el.setAttribute('data-reveal', '');
-            if (stagger && el.parentElement) {
-                const index = Array.prototype.indexOf.call(el.parentElement.children, el);
-                el.style.setProperty('--d', String(Math.min(index, 5)));
-            }
-            targets.push(el);
+            const index =
+                stagger && el.parentElement
+                    ? Array.prototype.indexOf.call(el.parentElement.children, el)
+                    : 0;
+            el.style.setProperty('--d', delay + index * stagger + 'ms');
+            revealTargets.push(el);
         });
     });
 
-    const armable = targets.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
+    document.querySelectorAll('.job').forEach((el, index) => {
+        el.setAttribute('data-side', index % 2 === 0 ? 'start' : 'end');
+        el.style.setProperty('--d', index * 90 + 'ms');
+        revealTargets.push(el);
+    });
+
+    const closeName = document.querySelector('.close-name');
+    if (closeName) {
+        closeName.classList.add('armed');
+        revealTargets.push(closeName);
+    }
+
+    const armable = revealTargets.filter(
+        (el) => el.getBoundingClientRect().top > window.innerHeight * 0.9
+    );
     armable.forEach((el) => el.classList.add('armed'));
+
+    let landed = 0;
 
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
+                landed += 1;
                 entry.target.classList.add('in');
                 observer.unobserve(entry.target);
             });
         },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+        { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
     );
 
     armable.forEach((el) => observer.observe(el));
 
+    /* once a block has landed it returns to plain styling, so hover works */
     armable.forEach((el) => {
-        el.addEventListener(
-            'animationend',
-            () => {
-                el.classList.remove('armed', 'in');
-            },
-            { once: true }
-        );
+        el.addEventListener('transitionend', (event) => {
+            if (event.target !== el || event.propertyName !== 'opacity') return;
+            el.classList.remove('armed', 'in');
+        });
     });
+
+    /* if nothing is ever observed, show everything after a moment */
+    window.setTimeout(() => {
+        if (landed === 0) {
+            armable.forEach((el) => el.classList.add('in'));
+        }
+    }, 2500);
 }
 
 /* ---------- stat count-up ---------- */
@@ -206,5 +263,5 @@ function countUp(el) {
 }
 
 if (!reduceMotion && statNums.length) {
-    window.setTimeout(() => statNums.forEach(countUp), 420);
+    window.setTimeout(() => statNums.forEach(countUp), 1900);
 }
