@@ -18,8 +18,8 @@ export type Job = {
     role: string;
     org: string;
     place: string;
-    /** Optional supporting line shown under the org, e.g. what the role covered. */
-    detail?: string;
+    /** Optional supporting lines shown under the org, e.g. what the role covered. */
+    details?: string[];
 };
 
 export type Content = {
@@ -86,7 +86,10 @@ const en: Content = {
                 role: 'Shift manager pharmacist',
                 org: 'Dr. Waleed Eltarshoubi Pharmacies',
                 place: 'Damietta',
-                detail: 'Handles medical approvals and insurance contracts with insurers, and serves insured patients from approval through to dispensing.',
+                details: [
+                    'Handles medical approvals and insurance contracts with insurers, and serves insured patients from approval through to dispensing.',
+                    'Works directly with major insurers and TPAs: Nextcare, GlobeMed, AXA, MetLife, Inaya, United.',
+                ],
             },
             {
                 period: 'Jun 2021 to Nov 2025',
@@ -227,7 +230,10 @@ const ar: Content = {
                 role: 'صيدلي مدير وردية',
                 org: 'صيدليات د. وليد الطرشوبي',
                 place: 'دمياط',
-                detail: 'إدارة الموافقات الطبية والتعاقدات مع شركات التأمين، وخدمة المرضى المؤمن عليهم، من التعاقد لحد صرف الدواء.',
+                details: [
+                    'إدارة الموافقات الطبية والتعاقدات مع شركات التأمين، وخدمة المرضى المؤمن عليهم، من التعاقد لحد صرف الدواء.',
+                    'تعامل مباشر مع شركات التأمين وإدارة المطالبات: نكست كير، جلوب ميد، أكسا، ميتلايف، عناية، يونايتد.',
+                ],
             },
             {
                 period: 'يونيو 2021 إلى نوفمبر 2025',
