@@ -1,8 +1,8 @@
 # Maged Sadeq, portfolio
 
-The page at https://files.instinct.com/guuyhcyd9qpc-maged-sadeq-pharmacist-in-damietta, as a standalone site that builds and deploys on its own.
+A single-page personal site for Maged Sadeq, clinical pharmacist in Damietta, Egypt.
 
-A single page, English with a button that switches the whole page to Arabic and mirrors it right to left. Adding `?lang=ar` to the address opens it directly in Arabic.
+English, with a button that switches the whole page to Arabic and mirrors it right to left. Adding `?lang=ar` to the address opens it directly in Arabic.
 
 ## Files
 
