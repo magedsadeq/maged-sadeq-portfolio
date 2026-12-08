@@ -1631,7 +1631,7 @@ body {
 
     .pf-span-row {
         grid-template-areas: none;
-        grid-template-columns: 252px minmax(0, 1fr) 150px;
+        grid-template-columns: 260px minmax(0, 1fr) 150px;
         align-items: center;
         gap: 22px;
     }
