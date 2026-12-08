@@ -473,7 +473,13 @@ export function App() {
                                                         {job.org}
                                                         {job.place ? `${content.lang === 'ar' ? '،' : ','} ${job.place}` : ''}
                                                     </p>
-                                                    {job.detail ? <p className="pf-exp-detail">{job.detail}</p> : null}
+                                                    {job.details && job.details.length ? (
+                                                        <div className="pf-exp-detail">
+                                                            {job.details.map((line, i) => (
+                                                                <p key={i}>{line}</p>
+                                                            ))}
+                                                        </div>
+                                                    ) : null}
                                                 </article>
                                             ))}
                                         </div>
