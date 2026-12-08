@@ -1426,6 +1426,15 @@ body {
     color: var(--pf-muted);
 }
 
+.pf-exp-detail {
+    margin: 12px 0 0;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid rgb(var(--pf-accent-rgb) / 0.42);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--pf-muted);
+}
+
 @media (min-width: 860px) {
     .pf-band {
         padding: 104px 56px 118px;
