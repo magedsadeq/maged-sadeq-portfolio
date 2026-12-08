@@ -1011,6 +1011,18 @@ body {
     margin: 0;
 }
 
+/* The footer reset above is more specific than the single-class rules, so the
+   closing block's own spacing has to be restated here. Abril Fatface carries a
+   deep descender, and the line box at 1.16 is shorter than its ink, so the role
+   line needs real clearance under the name. */
+.pf-footer .pf-close-role {
+    margin-top: 26px;
+}
+
+.pf-footer .pf-close-place {
+    margin-top: 12px;
+}
+
 .pf-footer-mark {
     width: 22px;
     height: 1px;
