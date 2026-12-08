@@ -56,7 +56,7 @@ const en: Content = {
     hero: {
         place: 'Damietta, Egypt',
         title: 'Clinical Pharmacist',
-        name: 'Dr Maged Sadeq',
+        name: 'Dr. Maged Sadeq',
         lede: 'Community pharmacist. Dispensing, patient education and chronic disease management.',
         actions: [
             { label: 'Experience', href: '#experience' },
@@ -183,7 +183,7 @@ const en: Content = {
         ],
     },
     close: {
-        name: 'Dr Maged Sadeq',
+        name: 'Dr. Maged Sadeq',
         role: 'Clinical Pharmacist',
         place: 'Damietta, Egypt',
     },
