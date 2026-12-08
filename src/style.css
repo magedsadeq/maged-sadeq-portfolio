@@ -43,7 +43,9 @@ body {
     --pf-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 
     /* Brand faces carry Latin only; the Arabic faces sit behind them for the Arabic page. */
-    --pf-font-display: 'Abril Fatface', 'Noto Naskh Arabic', Georgia, serif;
+    --pf-font-display: 'Aime', 'Noto Naskh Arabic', Georgia, serif;
+    /* the name is the one place the heavy display face is used */
+    --pf-font-name: 'Abril Fatface', 'Noto Naskh Arabic', Georgia, serif;
     --pf-font-text: 'KMR Melange Grotesk', 'Noto Sans Arabic', -apple-system, 'Helvetica Neue', Arial, sans-serif;
 
     /* frosted cards — warm white on a light page */
@@ -211,7 +213,7 @@ body {
 
 .pf-name {
     margin: 0;
-    font-family: var(--pf-font-display);
+    font-family: var(--pf-font-name);
     font-weight: 400;
     font-size: clamp(34px, 10.6vw, 58px);
     line-height: 1.04;
@@ -979,7 +981,7 @@ body {
 
 .pf-close-name {
     margin: 0;
-    font-family: var(--pf-font-display);
+    font-family: var(--pf-font-name);
     font-weight: 400;
     font-size: clamp(42px, 7.4vw, 78px);
     line-height: 1.16;
@@ -989,7 +991,7 @@ body {
 
 .pf-close-role {
     margin: 26px 0 0;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--pf-font-display);
     font-style: italic;
     color: rgb(var(--pf-accent-rgb));
     font-size: 17px;
@@ -1858,7 +1860,7 @@ body {
 
 .pf-contact2-h {
     margin: 0 0 30px;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--pf-font-display);
     font-style: italic;
     font-weight: 400;
     font-size: 17px;
@@ -1869,7 +1871,7 @@ body {
 .pf-contact2-mail {
     display: inline-block;
     max-width: 100%;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--pf-font-display);
     font-weight: 400;
     font-size: clamp(25px, 4.4vw, 58px);
     line-height: 1.06;
@@ -2041,6 +2043,7 @@ body {
 
 .pf-page[lang='ar'] {
     --pf-font-display: 'Noto Naskh Arabic', 'Geeza Pro', 'Times New Roman', serif;
+    --pf-font-name: 'Noto Naskh Arabic', 'Geeza Pro', 'Times New Roman', serif;
     --pf-font-text: 'Noto Sans Arabic', 'Geeza Pro', -apple-system, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.85;
 }
@@ -2086,13 +2089,7 @@ body {
 /* The display face is a heavy one; Naskh Bold keeps the Arabic heading in the
    same weight class instead of reading thin beside it. */
 .pf-page[lang='ar'] .pf-name,
-.pf-page[lang='ar'] .pf-h2,
-.pf-page[lang='ar'] .pf-sec-title,
-.pf-page[lang='ar'] .pf-close-name,
-.pf-page[lang='ar'] .pf-edu-title,
-.pf-page[lang='ar'] .pf-edu2-degree,
-.pf-page[lang='ar'] .pf-edu2-title,
-.pf-page[lang='ar'] .pf-card-title {
+.pf-page[lang='ar'] .pf-close-name {
     font-weight: 700;
 }
 
