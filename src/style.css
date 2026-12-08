@@ -1435,6 +1435,14 @@ body {
     color: var(--pf-muted);
 }
 
+.pf-exp-detail p {
+    margin: 0;
+}
+
+.pf-exp-detail p + p {
+    margin-top: 8px;
+}
+
 @media (min-width: 860px) {
     .pf-band {
         padding: 104px 56px 118px;
