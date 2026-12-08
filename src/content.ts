@@ -27,7 +27,6 @@ export type Content = {
         place: string;
         title: string;
         name: string;
-        nameAlt: { text: string; lang: string; dir: 'rtl' | 'ltr' };
         lede: string;
         actions: { label: string; href: string }[];
         photoAlt: string;
@@ -58,7 +57,6 @@ const en: Content = {
         place: 'Damietta, Egypt',
         title: 'Clinical Pharmacist',
         name: 'Maged Sadeq',
-        nameAlt: { text: 'ماجد صادق', lang: 'ar', dir: 'rtl' },
         lede: 'Community pharmacist. Dispensing, patient education and chronic disease management.',
         actions: [
             { label: 'Experience', href: '#experience' },
@@ -199,7 +197,6 @@ const ar: Content = {
         place: 'دمياط، مصر',
         title: 'صيدلي إكلينيكي',
         name: 'ماجد صادق',
-        nameAlt: { text: 'Maged Sadeq', lang: 'en', dir: 'ltr' },
         lede: 'صيدلي مجتمعي. صرف الروشتات، والتثقيف الصحي، وإدارة الأمراض المزمنة.',
         actions: [
             { label: 'الخبرة', href: '#experience' },
