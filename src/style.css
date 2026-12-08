@@ -9,6 +9,16 @@ body {
     background: #0d0b09;
 }
 
+/* ---------- display face, self-hosted so it loads the same everywhere ---------- */
+
+@font-face {
+    font-family: 'Abril Fatface';
+    src: url('./fonts/AbrilFatface-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ============================================================
    Portfolio — palette is chosen with data-palette on .pf-page
    a: ink & champagne   b: forest & brass   c: ivory & bronze
@@ -33,7 +43,7 @@ body {
     --pf-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 
     /* Brand faces carry Latin only; the Arabic faces sit behind them for the Arabic page. */
-    --pf-font-display: 'Aime', 'Noto Naskh Arabic', Georgia, serif;
+    --pf-font-display: 'Abril Fatface', 'Noto Naskh Arabic', Georgia, serif;
     --pf-font-text: 'KMR Melange Grotesk', 'Noto Sans Arabic', -apple-system, 'Helvetica Neue', Arial, sans-serif;
 
     /* frosted cards — warm white on a light page */
@@ -2071,6 +2081,19 @@ body {
 .pf-page[lang='ar'] .pf-name {
     font-size: clamp(46px, 8.4vw, 88px);
     line-height: 1.24;
+}
+
+/* The display face is a heavy one; Naskh Bold keeps the Arabic heading in the
+   same weight class instead of reading thin beside it. */
+.pf-page[lang='ar'] .pf-name,
+.pf-page[lang='ar'] .pf-h2,
+.pf-page[lang='ar'] .pf-sec-title,
+.pf-page[lang='ar'] .pf-close-name,
+.pf-page[lang='ar'] .pf-edu-title,
+.pf-page[lang='ar'] .pf-edu2-degree,
+.pf-page[lang='ar'] .pf-edu2-title,
+.pf-page[lang='ar'] .pf-card-title {
+    font-weight: 700;
 }
 
 .pf-page[lang='ar'] .pf-statement {
