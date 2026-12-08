@@ -92,3 +92,119 @@ document.querySelectorAll('.copy').forEach((btn) => {
         }, 1600);
     });
 });
+
+/* ---------- mobile menu ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const menuPanel = document.getElementById('menuPanel');
+
+function setMenu(open) {
+    if (!menuBtn || !menuPanel) return;
+    menuPanel.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+if (menuBtn && menuPanel) {
+    menuBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setMenu(!menuPanel.classList.contains('open'));
+    });
+
+    menuPanel.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!menuPanel.classList.contains('open')) return;
+        if (menuPanel.contains(event.target) || menuBtn.contains(event.target)) return;
+        setMenu(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+    });
+
+    const wide = window.matchMedia('(min-width: 941px)');
+    wide.addEventListener('change', () => setMenu(false));
+}
+
+/* ---------- motion ---------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+    const groups = [
+        { selector: '.section .h2' },
+        { selector: '.prose p' },
+        { selector: '.chips' },
+        { selector: '.job', stagger: true },
+        { selector: '.card', stagger: true },
+        { selector: '.cert', stagger: true },
+        { selector: '.rows .row', stagger: true },
+        { selector: '.contact-cta' },
+        { selector: '.foot-in' },
+    ];
+
+    const targets = [];
+
+    groups.forEach(({ selector, stagger }) => {
+        document.querySelectorAll(selector).forEach((el) => {
+            el.setAttribute('data-reveal', '');
+            if (stagger && el.parentElement) {
+                const index = Array.prototype.indexOf.call(el.parentElement.children, el);
+                el.style.setProperty('--d', String(Math.min(index, 5)));
+            }
+            targets.push(el);
+        });
+    });
+
+    const armable = targets.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
+    armable.forEach((el) => el.classList.add('armed'));
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+            });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+    );
+
+    armable.forEach((el) => observer.observe(el));
+
+    armable.forEach((el) => {
+        el.addEventListener(
+            'animationend',
+            () => {
+                el.classList.remove('armed', 'in');
+            },
+            { once: true }
+        );
+    });
+}
+
+/* ---------- stat count-up ---------- */
+const statNums = document.querySelectorAll('.stats .num');
+
+function countUp(el) {
+    const match = (el.textContent || '').trim().match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || '';
+    const duration = 900;
+    const started = performance.now();
+
+    function tick(now) {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (progress < 1 ? Math.round(target * eased) : target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+    }
+
+    el.textContent = '0' + suffix;
+    requestAnimationFrame(tick);
+}
+
+if (!reduceMotion && statNums.length) {
+    window.setTimeout(() => statNums.forEach(countUp), 420);
+}
