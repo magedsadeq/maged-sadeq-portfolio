@@ -471,7 +471,7 @@ export function App() {
                                                     </h3>
                                                     <p className="pf-exp-org">
                                                         {job.org}
-                                                        {job.place ? `, ${job.place}` : ''}
+                                                        {job.place ? `${content.lang === 'ar' ? '،' : ','} ${job.place}` : ''}
                                                     </p>
                                                 </article>
                                             ))}
