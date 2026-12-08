@@ -473,6 +473,7 @@ export function App() {
                                                         {job.org}
                                                         {job.place ? `${content.lang === 'ar' ? '،' : ','} ${job.place}` : ''}
                                                     </p>
+                                                    {job.detail ? <p className="pf-exp-detail">{job.detail}</p> : null}
                                                 </article>
                                             ))}
                                         </div>
