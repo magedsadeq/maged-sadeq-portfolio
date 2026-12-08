@@ -56,7 +56,7 @@ const en: Content = {
     hero: {
         place: 'Damietta, Egypt',
         title: 'Clinical Pharmacist',
-        name: 'Maged Sadeq',
+        name: 'Dr Maged Sadeq',
         lede: 'Community pharmacist. Dispensing, patient education and chronic disease management.',
         actions: [
             { label: 'Experience', href: '#experience' },
@@ -183,7 +183,7 @@ const en: Content = {
         ],
     },
     close: {
-        name: 'Maged Sadeq',
+        name: 'Dr Maged Sadeq',
         role: 'Clinical Pharmacist',
         place: 'Damietta, Egypt',
     },
@@ -196,7 +196,7 @@ const ar: Content = {
     hero: {
         place: 'دمياط، مصر',
         title: 'صيدلي إكلينيكي',
-        name: 'ماجد صادق',
+        name: 'د. ماجد صادق',
         lede: 'صيدلي مجتمعي. صرف الروشتات، والتثقيف الصحي، وإدارة الأمراض المزمنة.',
         actions: [
             { label: 'الخبرة', href: '#experience' },
@@ -322,7 +322,7 @@ const ar: Content = {
         ],
     },
     close: {
-        name: 'ماجد صادق',
+        name: 'د. ماجد صادق',
         role: 'صيدلي إكلينيكي',
         place: 'دمياط، مصر',
     },
