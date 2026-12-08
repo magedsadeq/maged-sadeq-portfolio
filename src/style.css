@@ -982,14 +982,14 @@ body {
     font-family: var(--pf-font-display);
     font-weight: 400;
     font-size: clamp(42px, 7.4vw, 78px);
-    line-height: 1.04;
+    line-height: 1.16;
     letter-spacing: -0.025em;
     color: var(--pf-ink);
 }
 
 .pf-close-role {
-    margin: 22px 0 0;
-    font-family: var(--pf-font-display);
+    margin: 26px 0 0;
+    font-family: Georgia, 'Times New Roman', serif;
     font-style: italic;
     color: rgb(var(--pf-accent-rgb));
     font-size: 17px;
@@ -1858,7 +1858,7 @@ body {
 
 .pf-contact2-h {
     margin: 0 0 30px;
-    font-family: var(--pf-font-display);
+    font-family: Georgia, 'Times New Roman', serif;
     font-style: italic;
     font-weight: 400;
     font-size: 17px;
@@ -1869,7 +1869,7 @@ body {
 .pf-contact2-mail {
     display: inline-block;
     max-width: 100%;
-    font-family: var(--pf-font-display);
+    font-family: Georgia, 'Times New Roman', serif;
     font-weight: 400;
     font-size: clamp(25px, 4.4vw, 58px);
     line-height: 1.06;
