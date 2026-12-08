@@ -82,7 +82,7 @@ const en: Content = {
             {
                 period: 'Nov 2025 to Present',
                 role: 'Shift manager pharmacist',
-                org: 'El Tarshoubi Pharmacies, pharmacy chain',
+                org: 'Dr.Waleed Eltarshoubi Pharmacies, pharmacy chain',
                 place: 'Damietta',
             },
             {
@@ -222,7 +222,7 @@ const ar: Content = {
             {
                 period: 'نوفمبر 2025 إلى الآن',
                 role: 'صيدلي مدير وردية',
-                org: 'صيدليات الطرشوبي، سلسلة صيدليات',
+                org: 'صيدليات د. وليد الطرشوبي، سلسلة صيدليات',
                 place: 'دمياط',
             },
             {
