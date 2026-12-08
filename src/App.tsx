@@ -354,16 +354,6 @@ export function App() {
                             {typeIn(content.hero.name, 72, 120)}
                         </h1>
 
-                        <p
-                            className="pf-name-alt"
-                            lang={content.hero.nameAlt.lang}
-                            dir={content.hero.nameAlt.dir}
-                            data-reveal
-                            style={{ ['--d' as string]: '980ms' }}
-                        >
-                            {content.hero.nameAlt.text}
-                        </p>
-
                         <p className="pf-role" data-reveal style={{ ['--d' as string]: '1060ms' }}>
                             {typeIn(content.hero.title, 38, 60)}
                         </p>
