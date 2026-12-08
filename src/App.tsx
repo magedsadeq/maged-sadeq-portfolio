@@ -231,7 +231,7 @@ function spanBarsFor(content: PageContent) {
         const start = marks[0] ?? 0;
         const end = /present/i.test(job.period) ? SPAN_MONTHS : marks[1] ?? start;
         return {
-            name: job.org.split(',')[0],
+            name: job.org.split(/[,،]/)[0],
             role: job.role,
             period: job.period,
             left: (start / SPAN_MONTHS) * 100,
