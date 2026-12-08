@@ -183,6 +183,12 @@ body {
     margin: 0 auto;
 }
 
+.pf-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
 .pf-eyebrow {
     margin: 30px 0 0;
     color: rgb(var(--pf-accent-rgb));
@@ -197,19 +203,10 @@ body {
     margin: 0;
     font-family: var(--pf-font-display);
     font-weight: 400;
-    font-size: clamp(40px, 12vw, 58px);
-    line-height: 0.96;
+    font-size: clamp(34px, 10.6vw, 58px);
+    line-height: 1.04;
     letter-spacing: -0.03em;
     color: var(--pf-ink);
-}
-
-.pf-name-alt {
-    margin: 8px 0 0;
-    font-family: var(--pf-font-display);
-    font-size: 19px;
-    line-height: 26px;
-    color: rgb(var(--pf-accent-rgb));
-    opacity: 0.9;
 }
 
 .pf-role {
@@ -289,7 +286,7 @@ body {
    and dissolves into it at the bottom. */
 
 .pf-portrait {
-    margin: 0 auto;
+    margin: 0 auto 12px;
     width: clamp(180px, 52vw, 230px);
     max-width: none;
     position: relative;
@@ -1019,8 +1016,8 @@ body {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+    padding: 0.2em 0.06em 0.18em;
+    margin: -0.2em -0.06em -0.18em;
 }
 
 .pf-w {
@@ -1031,8 +1028,8 @@ body {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
-    padding-bottom: 0.16em;
-    margin-bottom: -0.16em;
+    padding: 0.22em 0.08em 0.2em;
+    margin: -0.22em -0.08em -0.2em;
 }
 
 .pf-l {
@@ -2120,8 +2117,4 @@ body {
 
 .pf-page[lang='ar'] .pf-close-role {
     font-size: 18px;
-}
-
-.pf-page[lang='ar'] .pf-name-alt {
-    letter-spacing: 0.02em;
 }
