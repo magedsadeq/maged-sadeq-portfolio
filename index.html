@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light" data-lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Maged Sadeq | Clinical Pharmacist in Damietta</title>
+        <title>Dr. Maged Sadeq | Clinical Pharmacist in Damietta</title>
         <meta
             name="description"
-            content="Maged Sadeq, clinical pharmacist in Damietta, Egypt. Dispensing, patient education and chronic disease management."
+            content="Dr. Maged Sadeq, clinical pharmacist in Damietta, Egypt. Community pharmacy, medical approvals and insurance contracts with Nextcare, GlobeMed, AXA, MetLife, Inaya and United."
         />
         <meta name="author" content="Maged Sadeq" />
-        <meta name="theme-color" content="#f4efe5" />
+        <meta name="theme-color" content="#efe8db" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
 
         <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
@@ -17,27 +18,16 @@
 
         <link rel="canonical" href="https://magedsadeq.github.io/maged-sadeq-portfolio/" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Maged Sadeq" />
-        <meta property="og:title" content="Maged Sadeq | Clinical Pharmacist" />
+        <meta property="og:site_name" content="Dr. Maged Sadeq" />
+        <meta property="og:title" content="Dr. Maged Sadeq | Clinical Pharmacist" />
         <meta
             property="og:description"
-            content="Clinical pharmacist in Damietta, Egypt. Dispensing, patient education and chronic disease management."
+            content="Community pharmacist in Damietta. Medical approvals, insurance contracts, and insured patients from approval through to dispensing."
         />
         <meta property="og:url" content="https://magedsadeq.github.io/maged-sadeq-portfolio/" />
         <meta property="og:image" content="https://magedsadeq.github.io/maged-sadeq-portfolio/og.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Maged Sadeq, clinical pharmacist in Damietta" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:locale:alternate" content="ar_EG" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maged Sadeq | Clinical Pharmacist" />
-        <meta
-            name="twitter:description"
-            content="Clinical pharmacist in Damietta, Egypt. Dispensing, patient education and chronic disease management."
-        />
-        <meta name="twitter:image" content="https://magedsadeq.github.io/maged-sadeq-portfolio/og.png" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,9 +35,595 @@
             href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap"
             rel="stylesheet"
         />
+
+        <script>
+            (function () {
+                try {
+                    var p = new URLSearchParams(location.search);
+                    var t = p.get('theme') || localStorage.getItem('ms-theme');
+                    var l = p.get('lang') || localStorage.getItem('ms-lang');
+                    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    if (!l) l = 'en';
+                    var r = document.documentElement;
+                    r.setAttribute('data-theme', t);
+                    r.setAttribute('data-lang', l);
+                    r.lang = l;
+                    r.dir = l === 'ar' ? 'rtl' : 'ltr';
+                } catch (e) {}
+            })();
+        </script>
+
+        <link rel="stylesheet" href="/src/redesign.css" />
     </head>
     <body>
-        <div id="root"></div>
-        <script type="module" src="/src/main.tsx"></script>
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a class="brand" href="#top">
+                    <span class="brand-mark">M</span>
+                    <span class="brand-text">
+                        <span class="en">Dr. Maged Sadeq</span>
+                        <span class="ar" lang="ar">د. ماجد صادق</span>
+                    </span>
+                </a>
+
+                <nav class="nav-links" aria-label="Sections">
+                    <a href="#about"><span class="en">About</span><span class="ar" lang="ar">نبذة</span></a>
+                    <a href="#experience"><span class="en">Experience</span><span class="ar" lang="ar">الخبرة</span></a>
+                    <a href="#skills"><span class="en">Skills</span><span class="ar" lang="ar">المهارات</span></a>
+                    <a href="#certifications"><span class="en">Certifications</span><span class="ar" lang="ar">الشهادات</span></a>
+                    <a href="#contact"><span class="en">Contact</span><span class="ar" lang="ar">تواصل</span></a>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="tgl" id="langBtn" type="button" aria-label="Switch language">
+                        <span class="en">العربية</span>
+                        <span class="ar" lang="ar">English</span>
+                    </button>
+                    <button class="tgl" id="themeBtn" type="button" aria-label="Switch theme">
+                        <span class="tgl-ico" aria-hidden="true"></span>
+                        <span class="en tgl-label">Dark</span>
+                        <span class="ar tgl-label" lang="ar">داكن</span>
+                    </button>
+                    <a class="btn btn-cta btn-sm" href="./Maged-Sadeq-CV.pdf" download>
+                        <span class="en">Download CV</span>
+                        <span class="ar" lang="ar">تحميل السيرة</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="wrap hero-in">
+                    <div class="hero-copy">
+                        <p class="pill">
+                            <span class="dot" aria-hidden="true"></span>
+                            <span class="en">Open to opportunities</span>
+                            <span class="ar" lang="ar">متاح للفرص</span>
+                        </p>
+
+                        <h1 class="name">
+                            <span class="en">Dr. Maged Sadeq</span>
+                            <span class="ar" lang="ar">د. ماجد صادق</span>
+                        </h1>
+
+                        <p class="kicker">
+                            <span class="en">Clinical Pharmacist · Damietta, Egypt</span>
+                            <span class="ar" lang="ar">صيدلي إكلينيكي · دمياط، مصر</span>
+                        </p>
+
+                        <p class="lede">
+                            <span class="en"
+                                >Community pharmacist who also runs medical approvals and insurance
+                                contracts.</span
+                            >
+                            <span class="ar" lang="ar"
+                                >صيدلي مجتمعي، وأعمل كذلك على الموافقات الطبية والتعاقدات مع شركات
+                                التأمين.</span
+                            >
+                        </p>
+
+                        <div class="hero-actions">
+                            <a class="btn btn-cta" href="#experience">
+                                <span class="en">View experience</span>
+                                <span class="ar" lang="ar">عرض الخبرة</span>
+                            </a>
+                            <a class="btn btn-ghost" href="#contact">
+                                <span class="en">Contact</span>
+                                <span class="ar" lang="ar">تواصل</span>
+                            </a>
+                        </div>
+
+                        <dl class="stats">
+                            <div class="stat">
+                                <dt class="num">5+</dt>
+                                <dd class="lab">
+                                    <span class="en">years in community pharmacy</span>
+                                    <span class="ar" lang="ar">سنوات في صيدليات المجتمع</span>
+                                </dd>
+                            </div>
+                            <div class="stat">
+                                <dt class="num">4</dt>
+                                <dd class="lab">
+                                    <span class="en">pharmacies</span>
+                                    <span class="ar" lang="ar">صيدليات</span>
+                                </dd>
+                            </div>
+                            <div class="stat">
+                                <dt class="num">6</dt>
+                                <dd class="lab">
+                                    <span class="en">insurers and TPAs</span>
+                                    <span class="ar" lang="ar">شركات تأمين وTPA</span>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="hero-figure">
+                        <img
+                            src="./portrait-circle.png"
+                            width="900"
+                            height="900"
+                            alt="Dr. Maged Sadeq, pharmacist in Damietta"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="section">
+                <div class="wrap">
+                    <h2 class="h2">
+                        <span class="en">About</span>
+                        <span class="ar" lang="ar">نبذة</span>
+                    </h2>
+
+                    <div class="prose">
+                        <p>
+                            <span class="en"
+                                >Community pharmacist in Damietta since 2020, working across four
+                                pharmacies and running shifts since 2021. The work is dispensing and
+                                counselling: prescriptions, over-the-counter medicines, and follow-up
+                                for patients managing chronic conditions.</span
+                            >
+                            <span class="ar" lang="ar"
+                                >صيدلي مجتمعي في دمياط منذ 2020، عملت في أربع صيدليات وأدير الوردية
+                                منذ 2021. جوهر العمل هو الصرف والمشورة: الروشتات، والأدوية التي تُصرف
+                                بدون وصفة، ومتابعة المرضى أصحاب الأمراض المزمنة.</span
+                            >
+                        </p>
+                        <p>
+                            <span class="en"
+                                >Since November 2025 the role has widened at Dr. Waleed Eltarshoubi
+                                Pharmacies: medical approvals, insurance contracts, and serving insured
+                                patients from approval through to dispensing, working directly with the
+                                major insurers and TPAs.</span
+                            >
+                            <span class="ar" lang="ar"
+                                >ومن نوفمبر 2025 اتسع الدور في صيدليات د. وليد الطرشوبي: الموافقات
+                                الطبية، والتعاقدات مع شركات التأمين، وخدمة المرضى المؤمن عليهم من
+                                الموافقة حتى صرف الدواء، بتعامل مباشر مع كبرى شركات التأمين وإدارة
+                                المطالبات.</span
+                            >
+                        </p>
+                    </div>
+
+                    <p class="chips-label">
+                        <span class="en">Insurers and TPAs</span>
+                        <span class="ar" lang="ar">شركات التأمين والـ TPAs</span>
+                    </p>
+                    <ul class="chips">
+                        <li>Nextcare</li>
+                        <li>GlobeMed</li>
+                        <li>AXA</li>
+                        <li>MetLife</li>
+                        <li>Inaya</li>
+                        <li>United</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="experience" class="section">
+                <div class="wrap">
+                    <h2 class="h2">
+                        <span class="en">Experience</span>
+                        <span class="ar" lang="ar">الخبرة</span>
+                    </h2>
+
+                    <ol class="timeline">
+                        <li class="job">
+                            <span class="year">2025</span>
+                            <div class="job-body">
+                                <p class="period">
+                                    <span class="en">Nov 2025 to Present</span>
+                                    <span class="ar" lang="ar">نوفمبر 2025 إلى الآن</span>
+                                </p>
+                                <h3 class="role">
+                                    <span class="en">Shift manager pharmacist</span>
+                                    <span class="ar" lang="ar">صيدلي مدير وردية</span>
+                                </h3>
+                                <p class="org">
+                                    <span class="en">Dr. Waleed Eltarshoubi Pharmacies</span>
+                                    <span class="ar" lang="ar">صيدليات د. وليد الطرشوبي</span>
+                                    <span class="sep">·</span>
+                                    <span class="en">Damietta</span>
+                                    <span class="ar" lang="ar">دمياط</span>
+                                </p>
+                                <ul class="details">
+                                    <li>
+                                        <span class="en"
+                                            >Handles medical approvals and insurance contracts with
+                                            insurers, and serves insured patients from approval through
+                                            to dispensing.</span
+                                        >
+                                        <span class="ar" lang="ar"
+                                            >إدارة الموافقات الطبية والتعاقدات مع شركات التأمين،
+                                            وخدمة المرضى المؤمن عليهم، من التعاقد لحد صرف
+                                            الدواء.</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <span class="en"
+                                            >Works directly with major insurers and TPAs: Nextcare,
+                                            GlobeMed, AXA, MetLife, Inaya, United.</span
+                                        >
+                                        <span class="ar" lang="ar"
+                                            >تعامل مباشر مع شركات التأمين وإدارة المطالبات: نكست كير،
+                                            جلوب ميد، أكسا، ميتلايف، عناية، يونايتد.</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="job">
+                            <span class="year">2021</span>
+                            <div class="job-body">
+                                <p class="period">
+                                    <span class="en">Jun 2021 to Nov 2025</span>
+                                    <span class="ar" lang="ar">يونيو 2021 إلى نوفمبر 2025</span>
+                                </p>
+                                <h3 class="role">
+                                    <span class="en">Shift manager pharmacist</span>
+                                    <span class="ar" lang="ar">صيدلي مدير وردية</span>
+                                </h3>
+                                <p class="org">
+                                    <span class="en">Darwesh Pharmacy</span>
+                                    <span class="ar" lang="ar">صيدلية درويش</span>
+                                    <span class="sep">·</span>
+                                    <span class="en">Ras El Bar</span>
+                                    <span class="ar" lang="ar">رأس البر</span>
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="job">
+                            <span class="year">2020</span>
+                            <div class="job-body">
+                                <p class="period">
+                                    <span class="en">Sep 2020 to Apr 2021</span>
+                                    <span class="ar" lang="ar">سبتمبر 2020 إلى أبريل 2021</span>
+                                </p>
+                                <h3 class="role">
+                                    <span class="en">Shift manager pharmacist</span>
+                                    <span class="ar" lang="ar">صيدلي مدير وردية</span>
+                                </h3>
+                                <p class="org">
+                                    <span class="en">Wessam Pharmacy</span>
+                                    <span class="ar" lang="ar">صيدلية وسام</span>
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="job">
+                            <span class="year">2020</span>
+                            <div class="job-body">
+                                <p class="period">
+                                    <span class="en">Feb 2020 to Sep 2020</span>
+                                    <span class="ar" lang="ar">فبراير 2020 إلى سبتمبر 2020</span>
+                                </p>
+                                <h3 class="role">
+                                    <span class="en">Pharmacist</span>
+                                    <span class="ar" lang="ar">صيدلي</span>
+                                </h3>
+                                <p class="org">
+                                    <span class="en">Sharaf Pharmacy</span>
+                                    <span class="ar" lang="ar">صيدلية شرف</span>
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <div class="wrap">
+                    <h2 class="h2">
+                        <span class="en">Skills</span>
+                        <span class="ar" lang="ar">المهارات</span>
+                    </h2>
+
+                    <div class="cards">
+                        <article class="card">
+                            <h3 class="card-h">
+                                <span class="en">Pharmacy practice</span>
+                                <span class="ar" lang="ar">ممارسة الصيدلة</span>
+                            </h3>
+                            <ul class="list">
+                                <li>
+                                    <span class="en">Pharmaceutical product knowledge</span>
+                                    <span class="ar" lang="ar">المعرفة بالأدوية ومنتجاتها</span>
+                                </li>
+                                <li>
+                                    <span class="en">Prescription dispensing and medication management</span>
+                                    <span class="ar" lang="ar">صرف الروشتات وإدارة الأدوية</span>
+                                </li>
+                                <li>
+                                    <span class="en">Drug interaction analysis and adverse effect monitoring</span>
+                                    <span class="ar" lang="ar">تحليل التداخلات الدوائية ومتابعة الأعراض الجانبية</span>
+                                </li>
+                                <li>
+                                    <span class="en">Pharmacovigilance and patient safety</span>
+                                    <span class="ar" lang="ar">اليقظة الدوائية وسلامة المريض</span>
+                                </li>
+                            </ul>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="card-h">
+                                <span class="en">Insurance and approvals</span>
+                                <span class="ar" lang="ar">التأمين والموافقات</span>
+                            </h3>
+                            <ul class="list">
+                                <li>
+                                    <span class="en">Medical approvals and insurance contracts</span>
+                                    <span class="ar" lang="ar">الموافقات الطبية والتعاقدات مع شركات التأمين</span>
+                                </li>
+                                <li>
+                                    <span class="en">Claims management with insurers</span>
+                                    <span class="ar" lang="ar">إدارة المطالبات مع شركات التأمين</span>
+                                </li>
+                                <li>
+                                    <span class="en">Direct work with Nextcare, GlobeMed, AXA, MetLife, Inaya and United</span>
+                                    <span class="ar" lang="ar">تعامل مباشر مع نكست كير وجلوب ميد وأكسا وميتلايف وعناية ويونايتد</span>
+                                </li>
+                                <li>
+                                    <span class="en">Insured patients from approval through to dispensing</span>
+                                    <span class="ar" lang="ar">خدمة المرضى المؤمن عليهم من الموافقة حتى صرف الدواء</span>
+                                </li>
+                            </ul>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="card-h">
+                                <span class="en">Patient care</span>
+                                <span class="ar" lang="ar">رعاية المرضى</span>
+                            </h3>
+                            <ul class="list">
+                                <li>
+                                    <span class="en">Patient education</span>
+                                    <span class="ar" lang="ar">تثقيف المرضى</span>
+                                </li>
+                                <li>
+                                    <span class="en">Chronic disease management</span>
+                                    <span class="ar" lang="ar">متابعة الأمراض المزمنة</span>
+                                </li>
+                                <li>
+                                    <span class="en">Communication and interpersonal skills</span>
+                                    <span class="ar" lang="ar">مهارات التواصل والتعامل</span>
+                                </li>
+                                <li>
+                                    <span class="en">Problem solving and customer service</span>
+                                    <span class="ar" lang="ar">حل المشكلات وخدمة العملاء</span>
+                                </li>
+                            </ul>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="card-h">
+                                <span class="en">Tools and admin</span>
+                                <span class="ar" lang="ar">الأدوات والإدارة</span>
+                            </h3>
+                            <ul class="list">
+                                <li>
+                                    <span class="en">Microsoft Office (Word, PowerPoint, Excel)</span>
+                                    <span class="ar" lang="ar">مايكروسوفت أوفيس (Word وPowerPoint وExcel)</span>
+                                </li>
+                                <li>
+                                    <span class="en">Detail-oriented data entry</span>
+                                    <span class="ar" lang="ar">إدخال بيانات بدقة واهتمام بالتفاصيل</span>
+                                </li>
+                                <li>
+                                    <span class="en">Accuracy with large volumes and database integrity</span>
+                                    <span class="ar" lang="ar">الدقة مع الكميات الكبيرة وسلامة قواعد البيانات</span>
+                                </li>
+                                <li>
+                                    <span class="en">Time management and organisation</span>
+                                    <span class="ar" lang="ar">إدارة الوقت والتنظيم</span>
+                                </li>
+                                <li>
+                                    <span class="en">Working to tight deadlines</span>
+                                    <span class="ar" lang="ar">العمل تحت مواعيد تسليم ضيقة</span>
+                                </li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="certifications" class="section">
+                <div class="wrap">
+                    <h2 class="h2">
+                        <span class="en">Certifications</span>
+                        <span class="ar" lang="ar">الشهادات</span>
+                    </h2>
+
+                    <div class="certs">
+                        <article class="cert">
+                            <p class="cert-kind">
+                                <span class="en">Degree</span>
+                                <span class="ar" lang="ar">درجة جامعية</span>
+                            </p>
+                            <h3 class="cert-title">
+                                <span class="en">Bachelor of Pharmacy</span>
+                                <span class="ar" lang="ar">بكالوريوس الصيدلة</span>
+                            </h3>
+                            <p class="cert-meta">
+                                <span class="en">Port Said University</span>
+                                <span class="ar" lang="ar">جامعة بورسعيد</span>
+                                <span class="sep">·</span>
+                                <span class="en">Sep 2018 to Sep 2024</span>
+                                <span class="ar" lang="ar">سبتمبر 2018 إلى سبتمبر 2024</span>
+                            </p>
+                        </article>
+
+                        <article class="cert">
+                            <p class="cert-kind">
+                                <span class="en">Diploma</span>
+                                <span class="ar" lang="ar">دبلوم</span>
+                            </p>
+                            <h3 class="cert-title">
+                                <span class="en">Clinical Pharmacy Diploma</span>
+                                <span class="ar" lang="ar">دبلوم الصيدلة الإكلينيكية</span>
+                            </h3>
+                            <p class="cert-meta">
+                                <span class="en">Mansoura University</span>
+                                <span class="ar" lang="ar">جامعة المنصورة</span>
+                                <span class="sep">·</span>
+                                <span class="en">2026</span>
+                                <span class="ar" lang="ar">2026</span>
+                            </p>
+                        </article>
+
+                        <article class="cert">
+                            <p class="cert-kind">
+                                <span class="en">Certificate</span>
+                                <span class="ar" lang="ar">شهادة</span>
+                            </p>
+                            <h3 class="cert-title">
+                                <span class="en">Fundamentals of Digital Transformation (FDTC)</span>
+                                <span class="ar" lang="ar">أساسيات التحول الرقمي (FDTC)</span>
+                            </h3>
+                            <p class="cert-meta">
+                                <span class="en">Mansoura University</span>
+                                <span class="ar" lang="ar">جامعة المنصورة</span>
+                                <span class="sep">·</span>
+                                <span class="en">Feb 2026</span>
+                                <span class="ar" lang="ar">فبراير 2026</span>
+                            </p>
+                        </article>
+
+                        <article class="cert">
+                            <p class="cert-kind">
+                                <span class="en">Course</span>
+                                <span class="ar" lang="ar">دورة</span>
+                            </p>
+                            <h3 class="cert-title">
+                                <span class="en">Pharmacy Basics</span>
+                                <span class="ar" lang="ar">أساسيات الصيدلة</span>
+                            </h3>
+                            <p class="cert-meta">
+                                <span class="en">El-Tarshoubi Training Academy, Damietta</span>
+                                <span class="ar" lang="ar">أكاديمية الطرشوبي للتدريب، دمياط</span>
+                                <span class="sep">·</span>
+                                <span class="en">Jan 2026 to Feb 2026</span>
+                                <span class="ar" lang="ar">يناير 2026 إلى فبراير 2026</span>
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <div class="wrap">
+                    <h2 class="h2">
+                        <span class="en">Contact</span>
+                        <span class="ar" lang="ar">تواصل</span>
+                    </h2>
+
+                    <p class="lede lede-sm">
+                        <span class="en">For work, training, or a question about medicines.</span>
+                        <span class="ar" lang="ar">للعمل أو التدريب أو أي سؤال عن الأدوية.</span>
+                    </p>
+
+                    <ul class="rows">
+                        <li class="row">
+                            <span class="row-k">
+                                <span class="en">Email</span>
+                                <span class="ar" lang="ar">البريد</span>
+                            </span>
+                            <a class="row-v" href="mailto:magedsadeq1411@gmail.com">magedsadeq1411@gmail.com</a>
+                            <button class="copy" type="button" data-copy="magedsadeq1411@gmail.com">
+                                <span class="en">Copy</span>
+                                <span class="ar" lang="ar">نسخ</span>
+                            </button>
+                        </li>
+
+                        <li class="row">
+                            <span class="row-k">
+                                <span class="en">Phone</span>
+                                <span class="ar" lang="ar">الهاتف</span>
+                            </span>
+                            <a class="row-v" href="tel:+201029590323">01029590323</a>
+                            <button class="copy" type="button" data-copy="01029590323">
+                                <span class="en">Copy</span>
+                                <span class="ar" lang="ar">نسخ</span>
+                            </button>
+                        </li>
+
+                        <li class="row">
+                            <span class="row-k">WhatsApp</span>
+                            <a
+                                class="row-v"
+                                href="https://wa.me/magedsadeq10?s=p"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                <span class="en">Message on WhatsApp</span>
+                                <span class="ar" lang="ar">رسالة على واتساب</span>
+                            </a>
+                        </li>
+
+                        <li class="row">
+                            <span class="row-k">LinkedIn</span>
+                            <a
+                                class="row-v"
+                                href="https://www.linkedin.com/in/maged-sadeq"
+                                target="_blank"
+                                rel="noopener"
+                                >maged-sadeq</a
+                            >
+                        </li>
+                    </ul>
+
+                    <div class="contact-cta">
+                        <a class="btn btn-cta" href="./Maged-Sadeq-CV.pdf" download>
+                            <span class="en">Download CV (PDF)</span>
+                            <span class="ar" lang="ar">تحميل السيرة (PDF)</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <div class="wrap foot-in">
+                <span>
+                    <span class="en">Dr. Maged Sadeq</span>
+                    <span class="ar" lang="ar">د. ماجد صادق</span>
+                </span>
+                <span class="sep">·</span>
+                <span>
+                    <span class="en">Clinical Pharmacist</span>
+                    <span class="ar" lang="ar">صيدلي إكلينيكي</span>
+                </span>
+                <span class="sep">·</span>
+                <span>
+                    <span class="en">Damietta, Egypt</span>
+                    <span class="ar" lang="ar">دمياط، مصر</span>
+                </span>
+            </div>
+        </footer>
+
+        <script type="module" src="/src/redesign.js"></script>
     </body>
 </html>
